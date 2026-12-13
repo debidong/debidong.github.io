@@ -1,0 +1,398 @@
+:root {
+  --accent-tint: rgba(236, 211, 45, 0.12);
+}
+
+:root[data-theme="light"] {
+  --accent-tint: rgba(26, 116, 68, 0.11);
+}
+
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] {
+    --accent-tint: rgba(26, 116, 68, 0.11);
+  }
+}
+
+.prose .katex {
+  font-size: 1.03em;
+}
+
+.prose th .katex,
+.sf-lightbox-caption .katex {
+  text-transform: none;
+  font-size: 1em;
+}
+
+.prose .katex-display {
+  margin: 1.35rem 0;
+  padding: 0.2rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.prose .diagram-frame {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.prose .diagram-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.prose .diagram-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .diagram-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.prose .diagram-toolbar input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 128px;
+  height: 2px;
+  background: var(--line);
+  outline: none;
+  cursor: pointer;
+}
+
+.prose .diagram-toolbar input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 13px;
+  background: var(--accent);
+  border: 0;
+  cursor: pointer;
+}
+
+.prose .diagram-toolbar input[type="checkbox"] {
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.prose .plain-btn {
+  padding: 0.1rem 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.prose .plain-btn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.prose .plain-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 500;
+}
+
+.prose .plain-btn:disabled {
+  color: var(--line);
+  cursor: default;
+}
+
+.prose .diagram-table {
+  margin: 0.9rem 0 0;
+  font-size: 0.9rem;
+}
+
+.prose .diagram-table th {
+  text-transform: none;
+}
+
+.prose .diagram-table tr.is-win td {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.prose .stepper-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.prose .stepper-foot button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.prose .stepper-label {
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.prose .inline-node-switch {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0.25rem;
+}
+
+.prose .diagram-frame svg g[data-node] {
+  cursor: pointer;
+}
+
+.prose figcaption {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+/* Square Fold Mermaid Flowchart Styling */
+.prose .mermaid-figure {
+  margin: 1.9rem 0;
+}
+
+.prose pre.mermaid {
+  position: relative;
+  margin: 0;
+  padding: 1.2rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper);
+  overflow-x: auto;
+  text-align: center;
+  cursor: zoom-in;
+  transition: border-color 0.16s ease;
+}
+
+.prose pre.mermaid:hover {
+  border-color: var(--faint);
+}
+
+.prose pre.mermaid[data-processed="true"]::after {
+  content: "点击放大";
+  position: absolute;
+  top: 0.55rem;
+  right: 0.7rem;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  opacity: 0.72;
+  pointer-events: none;
+  transition: color 0.16s ease, opacity 0.16s ease;
+}
+
+.prose pre.mermaid[data-processed="true"]:hover::after {
+  color: var(--accent);
+  opacity: 1;
+}
+
+/* Square Fold Vector Lightbox */
+.sf-lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.sf-lightbox::backdrop {
+  background: transparent;
+}
+
+.sf-lightbox-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.sf-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.4rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  flex: none;
+}
+
+.sf-lightbox-caption {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sf-lightbox-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-lightbox-btn {
+  padding: 0.15rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.sf-lightbox-btn:hover {
+  color: var(--accent);
+}
+
+.sf-lightbox-btn:focus {
+  outline: none;
+}
+
+.sf-lightbox-btn:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sf-lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  padding: 2rem 1.5rem 3rem;
+  cursor: zoom-out;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.sf-lightbox-stage:focus {
+  outline: none;
+}
+
+.sf-lightbox-content {
+  flex: none;
+  cursor: zoom-out;
+}
+
+.sf-lightbox-content svg {
+  display: block;
+  height: auto;
+  max-width: none;
+}
+
+.prose pre.mermaid[data-processed="true"],
+.sf-lightbox-content {
+  font-family: var(--font-sans);
+  line-height: 1.45;
+  white-space: normal;
+}
+
+.prose pre.mermaid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.prose pre.mermaid .node rect,
+.prose pre.mermaid .cluster rect,
+.sf-lightbox-content .node rect,
+.sf-lightbox-content .cluster rect {
+  rx: 4px;
+  ry: 4px;
+}
+
+.prose pre.mermaid .cluster rect,
+.sf-lightbox-content .cluster rect {
+  stroke-dasharray: 4 3;
+}
+
+.prose pre.mermaid .node.accent rect,
+.prose pre.mermaid .node.accent polygon,
+.prose pre.mermaid .node.accent path,
+.sf-lightbox-content .node.accent rect,
+.sf-lightbox-content .node.accent polygon,
+.sf-lightbox-content .node.accent path {
+  fill: color-mix(in srgb, var(--accent) 12%, var(--paper)) !important;
+  stroke: var(--accent) !important;
+  stroke-width: 1.5px !important;
+}
+
+.prose pre.mermaid .node.dashed rect,
+.prose pre.mermaid .node.dashed polygon,
+.sf-lightbox-content .node.dashed rect,
+.sf-lightbox-content .node.dashed polygon {
+  stroke: var(--muted) !important;
+  stroke-dasharray: 4 3 !important;
+}
+
+.prose pre.mermaid foreignObject,
+.sf-lightbox-content foreignObject {
+  overflow: visible;
+}
+
+.prose pre.mermaid p,
+.sf-lightbox-content p {
+  margin: 0;
+}
+
+.prose pre.mermaid .edgeLabel,
+.prose pre.mermaid .edgeLabel p,
+.prose pre.mermaid .edgeLabel span,
+.sf-lightbox-content .edgeLabel,
+.sf-lightbox-content .edgeLabel p,
+.sf-lightbox-content .edgeLabel span {
+  background-color: var(--paper) !important;
+  color: var(--muted) !important;
+}
+
+.prose pre.mermaid .cluster-label span,
+.prose pre.mermaid .cluster-label p,
+.sf-lightbox-content .cluster-label span,
+.sf-lightbox-content .cluster-label p {
+  padding: 0 4px;
+  background-color: var(--paper);
+  color: var(--muted) !important;
+}
