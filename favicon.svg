@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>
-    polygon { fill: #ECD32D; }
-    @media (prefers-color-scheme: light) {
-      polygon { fill: #1A7444; }
-    }
-  </style>
-  <polygon points="10.75,3 28.75,3 21.25,29 3.25,29" fill="#ECD32D"/>
+  <defs>
+    <linearGradient id="blade-grad" x1="0.85" y1="0.05" x2="0.15" y2="0.95">
+      <stop offset="10%" stop-color="#ECD32D"/>
+      <stop offset="90%" stop-color="#1A7444"/>
+    </linearGradient>
+  </defs>
+  <polygon points="10.75,3 28.75,3 21.25,29 3.25,29" fill="url(#blade-grad)"/>
 </svg>
